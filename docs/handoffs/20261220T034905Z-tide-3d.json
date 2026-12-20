@@ -1,0 +1,175 @@
+{
+  "protocol_version": "1.0",
+  "id": "20261220T034905Z-tide-3d",
+  "created_at": "2026-12-20T03:49:05+00:00",
+  "author": {
+    "human": "t0mAto1104",
+    "tool": "Codex",
+    "model": "GPT-6.3"
+  },
+  "status": "done",
+  "branch": "feat/tidebreaker-3d",
+  "base_commit": "48e880dc439e58db81e808d678d099d82823969d",
+  "previous_handoffs": [
+    "docs/handoffs/20261031T155020Z-yard-playable-slice.json"
+  ],
+  "request": "纯前端完全重制为3D游戏，重写引擎逻辑、剧情、美术、操作与特效。",
+  "summary": "制作独立的潮汐回收站短篇。操控七号打捞机，回收漂流物，寻访三处信号，修复中继站，拆除追踪雷并在首领战后选择港口的命运。保留旧版工程。",
+  "changes": [
+    {
+      "path": "AGENTS.md",
+      "kind": "modified",
+      "summary": "区分最新前端任务与历史2D约束。"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "modified",
+      "summary": "记录本次可玩重制。"
+    },
+    {
+      "path": "README.md",
+      "kind": "modified",
+      "summary": "标明浏览器游戏入口及旧版位置。"
+    },
+    {
+      "path": "README_RUN.md",
+      "kind": "modified",
+      "summary": "增加离线运行与生成方式。"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "kind": "modified",
+      "summary": "记录Three.js版本和MIT许可。"
+    },
+    {
+      "path": "docs/PROJECT_STATE.md",
+      "kind": "modified",
+      "summary": "登记重制进度、技术边界与验证入口。"
+    },
+    {
+      "path": "tests/tide_browser.cjs",
+      "kind": "added",
+      "summary": "浏览器回归覆盖两条路径与首领护盾恢复。"
+    },
+    {
+      "path": "tide/.gdignore",
+      "kind": "added",
+      "summary": "避免Godot导入独立的前端依赖。"
+    },
+    {
+      "path": "tide/README.md",
+      "kind": "added",
+      "summary": "记录操作、架构、存档、测试及限制。"
+    },
+    {
+      "path": "tide/engine.js",
+      "kind": "added",
+      "summary": "重写输入、动力学、技能、实例绘制、声效、存档和镜头。"
+    },
+    {
+      "path": "tide/index.html",
+      "kind": "added",
+      "summary": "提供离线入口、SVG按钮和精简HUD。"
+    },
+    {
+      "path": "tide/style.css",
+      "kind": "added",
+      "summary": "制作响应式桌面与触控布局。"
+    },
+    {
+      "path": "tide/vendor/LICENSE",
+      "kind": "added",
+      "summary": "保留Three.js MIT授权。"
+    },
+    {
+      "path": "tide/vendor/three.min.js",
+      "kind": "added",
+      "summary": "本地Three.js 0.160.1渲染库，支持离线游玩。"
+    },
+    {
+      "path": "tide/voyage.js",
+      "kind": "added",
+      "summary": "实现固定步长、五幕双结局、事件、任务、改装和界面。"
+    },
+    {
+      "path": "tide/world.js",
+      "kind": "added",
+      "summary": "原生3D场景、角色关节、海水着色及不同结局的设施。"
+    },
+    {
+      "path": "tools/tide_offline.py",
+      "kind": "added",
+      "summary": "生成含许可的独立离线HTML。"
+    }
+  ],
+  "decisions": [
+    "采用低多边形海港与可操控机甲，把原作的回收、义肢和传送门改编为单港五幕动作冒险。",
+    "使用本地Three.js渲染，游戏循环、动作、物理近似、任务和音频用JavaScript重写。",
+    "供货、未拆物保留与独立自动回收延续原型。前端独立开局。"
+  ],
+  "contracts": [
+    {
+      "area": "entry",
+      "summary": "新增tide/index.html静态入口，不需要构建或服务端。旧Godot启动方式保留。",
+      "breaking_change": false
+    },
+    {
+      "area": "save",
+      "summary": "浏览器localStorage键tide.harbor.1和tide.options.1。新进度不与Godot互通。",
+      "breaking_change": false
+    }
+  ],
+  "tests": [
+    {
+      "command": "python3 tools/tide_offline.py '../垃圾王·潮汐回收站.html'",
+      "working_directory": ".",
+      "result": "passed",
+      "summary": "生成自包含离线网页，含第三方许可。"
+    },
+    {
+      "command": "node tests/tide_browser.cjs '../垃圾王·潮汐回收站.html'",
+      "working_directory": ".",
+      "result": "passed",
+      "summary": "Chrome与Playwright实际执行。键盘、购买、两种选择、修复、护盾读档、双结局、180件以上堆积读档、暂停均通过，后段使用定位与加速夹具。"
+    },
+    {
+      "command": "node /private/tmp/tide-qa.cjs /private/tmp/touchtest.js",
+      "working_directory": ".",
+      "result": "passed",
+      "summary": "Chrome实际渲染2560×1440，另在390×844模拟触屏完成磁吸与重击。临时截图脚本留在开发机。"
+    },
+    {
+      "command": "Windows and physical phone playtest",
+      "working_directory": ".",
+      "result": "not_run",
+      "summary": "当前使用Mac上的Chrome和触屏模拟。"
+    },
+    {
+      "command": "python3 tools/dev.py test",
+      "working_directory": ".",
+      "result": "not_run",
+      "summary": "此次新入口完全独立，未更改旧Godot玩法代码，验证集中在浏览器。"
+    }
+  ],
+  "risks": [
+    "不同浏览器及不同本地文件路径的存档可能独立。",
+    "长期堆积会增加存储与模拟开销。",
+    "本次为单海港短篇，未进行真人整局计时和手机实机测试。"
+  ],
+  "next_steps": [
+    {
+      "priority": "P1",
+      "task": "在手机及Windows浏览器完成自然流程试玩。",
+      "acceptance": "确认多点触控、锁频、首领第二阶段及刷新后日志恢复。"
+    },
+    {
+      "priority": "P2",
+      "task": "针对长时间堆积做性能采样。",
+      "acceptance": "记录帧耗时与存档占用，保留未回收物。"
+    }
+  ],
+  "recovery": {
+    "strategy": "git_revert",
+    "notes": "回退前端提交即可恢复之前的工程。保留浏览器数据和Godot存档，避免清理站点数据。"
+  }
+}

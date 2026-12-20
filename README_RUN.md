@@ -1,5 +1,11 @@
 # 垃圾王 · 传送工坊
 
+## 纯前端 3D 重制版
+
+直接打开 `tide/index.html`。可用 `python3 tools/tide_offline.py build/tide.html` 生成单文件离线版。详细操作见 [潮汐回收站](tide/README.md)。
+
+## Godot 工坊
+
 Godot **4.7.2 Standard**、GDScript、纯2D。2560×1440（16:9）设计视口，默认1600×900窗口，轻微像素风。
 当前是首段可玩切片，完整长期 GDD 尚未全部实现。
 
