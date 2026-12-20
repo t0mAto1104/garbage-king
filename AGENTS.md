@@ -1,5 +1,9 @@
 # 垃圾王：所有 AI 的共同入口
 
+## 当前重制版
+
+人类最新要求为纯前端 3D 重制，优先于下方历史 Godot 2D 技术约束。浏览器版位于 `tide/`，原版仍在项目根目录。先读 `tide/README.md`，按变更范围选择验证。重制版使用本地 Three.js 和原生 JavaScript，保持离线可用。
+
 适用于 Codex、Claude、Copilot、Cursor 及其他读取仓库的 AI。这里和版本化文件是共同记忆，不依赖某个聊天会话。
 
 1. 开工先读取 `docs/PROJECT_STATE.md`、`docs/AI_PROTOCOL.md` 与相关 `docs/handoffs/*.json`。
